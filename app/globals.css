@@ -1,0 +1,14 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html{scroll-behavior:smooth}
+body{background:#EDEEE8;color:#2B2A20;-webkit-font-smoothing:antialiased}
+[dir="rtl"] body,[dir="rtl"]{line-height:1.9}
+::selection{background:#D9A441;color:#2E2C22}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+@keyframes dropin{from{opacity:0;transform:perspective(900px) rotateX(18deg) translateY(-46px)}to{opacity:1;transform:perspective(900px) rotateX(0) translateY(0)}}
+@keyframes growline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-card{animation:dropin .9s cubic-bezier(.22,1,.36,1) both,floaty 6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hero-card{animation:none}html{scroll-behavior:auto}}
+/* Urdu Nastaliq: letter-spacing breaks joining; tall line-height prevents overlap/clipping */
+[dir="rtl"] *{letter-spacing:0!important}
+[dir="rtl"] h1{line-height:1.85!important;font-size:clamp(2.4rem,6vw,4rem)}
+[dir="rtl"] h2,[dir="rtl"] h3{line-height:1.9!important;padding-bottom:.15em}
